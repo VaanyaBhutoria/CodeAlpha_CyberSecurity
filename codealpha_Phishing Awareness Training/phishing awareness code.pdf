@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phishing Awareness Training - Task 2</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 13px;
+            color: #bdc3c7;
+        }
+
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .section p {
+            color: #555;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .type-box {
+            background-color: #fef9f9;
+            border: 1px solid #e74c3c;
+            border-radius: 6px;
+            padding: 12px 15px;
+            margin: 10px 0;
+        }
+
+        .type-box h3 {
+            color: #e74c3c;
+            margin: 0 0 6px 0;
+            font-size: 15px;
+        }
+
+        .type-box p {
+            margin: 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .example-box {
+            background-color: #fffbf0;
+            border: 1px solid #f39c12;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 12px 0;
+        }
+
+        .example-box h3 {
+            color: #e67e22;
+            margin: 0 0 8px 0;
+            font-size: 15px;
+        }
+
+        .example-box p {
+            color: #555;
+            font-size: 13px;
+            margin: 0 0 8px 0;
+        }
+
+        .red-flag {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+
+        .tips-list {
+            padding-left: 20px;
+        }
+
+        .tips-list li {
+            margin: 8px 0;
+            color: #444;
+            font-size: 14px;
+        }
+
+        /* quiz styles */
+        .quiz-section {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 5px solid #27ae60;
+        }
+
+        .quiz-section h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 18px;
+        }
+
+        .quiz-section p {
+            color: #555;
+            font-size: 13px;
+        }
+
+        .question {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            display: none;
+            border: 1px solid #ddd;
+        }
+
+        .question.active {
+            display: block;
+        }
+
+        .question p {
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0 0 12px 0;
+            font-size: 14px;
+        }
+
+        .option {
+            display: block;
+            padding: 9px 14px;
+            margin: 6px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: white;
+            text-align: left;
+            width: 100%;
+            font-size: 13px;
+            font-family: Arial, sans-serif;
+        }
+
+        .option:hover:not(:disabled) {
+            background-color: #eaf4fb;
+            border-color: #3498db;
+        }
+
+        .option.correct {
+            background-color: #d4edda;
+            border-color: #27ae60;
+            color: #155724;
+        }
+
+        .option.wrong {
+            background-color: #f8d7da;
+            border-color: #e74c3c;
+            color: #721c24;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            font-size: 13px;
+            display: none;
+        }
+
+        .next-btn {
+            margin-top: 12px;
+            padding: 9px 20px;
+            background-color: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            display: none;
+            font-family: Arial, sans-serif;
+        }
+
+        .next-btn:hover {
+            background-color: #3d5166;
+        }
+
+        .score-box {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+
+        .score-box h3 {
+            font-size: 20px;
+            color: #2c3e50;
+        }
+
+        .score-box p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .restart-btn {
+            padding: 9px 22px;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            margin-top: 10px;
+            font-family: Arial, sans-serif;
+        }
+
+        .restart-btn:hover {
+            background-color: #c0392b;
+        }
+
+        .footer {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- header -->
+    <div class="header">
+        <h1>⚠️ Phishing Awareness Training</h1>
+        <p>CodeAlpha Cybersecurity Internship — Task 2 &nbsp;|&nbsp; Target Audience: College Students</p>
+    </div>
+
+    <!-- what is phishing -->
+    <div class="section">
+        <h2>What is Phishing?</h2>
+        <p>Phishing is a type of cyberattack where someone pretends to be a trusted person or organization to trick you into giving away sensitive information like your password, OTP, or bank details.</p>
+        <p>For example, you might get a fake email that looks like it's from your university, but it's actually from an attacker who wants to steal your login credentials.</p>
+        <p>It's one of the most common attacks and college students are a big target because we use so many online platforms.</p>
+    </div>
+
+    <!-- types of phishing -->
+    <div class="section">
+        <h2>Types of Phishing Attacks</h2>
+
+        <div class="type-box">
+            <h3>📧 Email Phishing</h3>
+            <p>Fake emails pretending to be from your college, bank, or services like Google. They usually ask you to click a link and verify your account.</p>
+        </div>
+
+        <div class="type-box">
+            <h3>📱 Smishing (SMS Phishing)</h3>
+            <p>Fake text messages saying your account is locked or you won a prize. They include a suspicious link to steal your info.</p>
+        </div>
+
+        <div class="type-box">
+            <h3>🎯 Spear Phishing</h3>
+            <p>A more targeted attack. The attacker knows your name, college name, or professor's name to make the message look real and trustworthy.</p>
+        </div>
+
+        <div class="type-box">
+            <h3>📞 Vishing (Voice Phishing)</h3>
+            <p>Scam phone calls from people pretending to be from IT support or your bank, asking for your OTP or card details over the phone.</p>
+        </div>
+
+        <div class="type-box">
+            <h3>🌐 Fake Websites</h3>
+            <p>Websites that look exactly like real ones, like your student portal, but with a slightly different URL. They steal your login when you enter your password.</p>
+        </div>
+    </div>
+
+    <!-- real world examples -->
+    <div class="section">
+        <h2>Real World Examples</h2>
+
+        <div class="example-box">
+            <h3>Example 1 — Fake University Email</h3>
+            <p><strong>Subject:</strong> "URGENT: Your student account will be suspended in 24 hours!"</p>
+            <p>The email says to verify your account immediately or lose access to all university services. It has a link to a fake login page that steals your password.</p>
+            <p>🚩 <span class="red-flag">Red Flags:</span> Urgent tone, threatening to suspend your account, generic greeting like "Dear Student", suspicious URL</p>
+        </div>
+
+        <div class="example-box">
+            <h3>Example 2 — Fake Scholarship Offer</h3>
+            <p><strong>Email says:</strong> "Congratulations! You've won a ₹50,000 scholarship. Reply with your bank account number and IFSC code to receive the amount."</p>
+            <p>🚩 <span class="red-flag">Red Flags:</span> You never applied for this, they are asking for bank details, too good to be true, 48 hour deadline</p>
+        </div>
+
+        <div class="example-box">
+            <h3>Example 3 — Fake IT Support SMS</h3>
+            <p><strong>SMS says:</strong> "[UNIVERSITY IT]: Your account was accessed from an unknown device. Secure your account now: bit.ly/uni-secure"</p>
+            <p>🚩 <span class="red-flag">Red Flags:</span> Shortened URL, unknown sender number, creates panic, impersonates IT department</p>
+        </div>
+    </div>
+
+    <!-- best practices -->
+    <div class="section">
+        <h2>How to Protect Yourself — Best Practices</h2>
+        <ul class="tips-list">
+            <li>✅ Always check the full email address of the sender before clicking anything</li>
+            <li>✅ Hover your mouse over links to see where they actually go before clicking</li>
+            <li>✅ Enable Two-Factor Authentication (2FA) on all your important accounts</li>
+            <li>✅ Never share your OTP, password, or card details with anyone, no matter who they claim to be</li>
+            <li>✅ If a message seems suspicious, call the organization directly using their official number</li>
+            <li>✅ Always check for https:// and the padlock icon before entering your login details</li>
+            <li>✅ If something seems too good to be true (like winning a prize), it probably is a scam</li>
+            <li>✅ Report suspicious emails using the "Report Phishing" option in Gmail or Outlook</li>
+        </ul>
+    </div>
+
+    <!-- quiz -->
+    <div class="quiz-section">
+        <h2>🧠 Quick Quiz — Test Your Knowledge</h2>
+        <p>Answer the questions below to see how well you understood the content above.</p>
+
+        <!-- question 1 -->
+        <div class="question active" id="q1">
+            <p>Q1. You receive an email from "support@paypa1.com" saying your PayPal account is locked. What should you do?</p>
+            <button class="option" onclick="checkAnswer(this, false, 'q1')">A) Click the link and log in to fix the issue</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q1')">B) Reply to the email asking for more help</button>
+            <button class="option" onclick="checkAnswer(this, true, 'q1')">C) Check the sender — "paypa1" is misspelled. Don't click, just delete it</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q1')">D) Forward it to your friends to warn them</button>
+            <div class="feedback" id="feedback-q1"></div>
+            <button class="next-btn" id="next-q1" onclick="nextQuestion('q1', 'q2')">Next Question →</button>
+        </div>
+
+        <!-- question 2 -->
+        <div class="question" id="q2">
+            <p>Q2. Your professor emails you asking to urgently buy ₹5,000 Google Play gift cards for a "class project" and keep it secret. What is this?</p>
+            <button class="option" onclick="checkAnswer(this, false, 'q2')">A) A normal request, professors do this sometimes</button>
+            <button class="option" onclick="checkAnswer(this, true, 'q2')">B) A spear phishing / gift card scam</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q2')">C) A fun class activity</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q2')">D) Just spam, nothing to worry about</button>
+            <div class="feedback" id="feedback-q2"></div>
+            <button class="next-btn" id="next-q2" onclick="nextQuestion('q2', 'q3')">Next Question →</button>
+        </div>
+
+        <!-- question 3 -->
+        <div class="question" id="q3">
+            <p>Q3. Which of these URLs is most likely a phishing website trying to steal your university login?</p>
+            <button class="option" onclick="checkAnswer(this, false, 'q3')">A) https://myuniversity.edu/login</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q3')">B) https://portal.myuniversity.edu</button>
+            <button class="option" onclick="checkAnswer(this, true, 'q3')">C) http://myuniversity-edu.verify-login.com</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q3')">D) https://www.myuniversity.edu/student-portal</button>
+            <div class="feedback" id="feedback-q3"></div>
+            <button class="next-btn" id="next-q3" onclick="nextQuestion('q3', 'q4')">Next Question →</button>
+        </div>
+
+        <!-- question 4 -->
+        <div class="question" id="q4">
+            <p>Q4. A website has a padlock icon 🔒 and uses HTTPS. Does this mean the website is safe to use?</p>
+            <button class="option" onclick="checkAnswer(this, false, 'q4')">A) Yes, HTTPS means it is 100% safe and official</button>
+            <button class="option" onclick="checkAnswer(this, true, 'q4')">B) Not always — HTTPS just means the connection is encrypted, not that the site is genuine</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q4')">C) Yes, hackers cannot use HTTPS</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q4')">D) Only if it also has a green address bar</button>
+            <div class="feedback" id="feedback-q4"></div>
+            <button class="next-btn" id="next-q4" onclick="nextQuestion('q4', 'q5')">Next Question →</button>
+        </div>
+
+        <!-- question 5 -->
+        <div class="question" id="q5">
+            <p>Q5. What is the best way to protect yourself from phishing attacks?</p>
+            <button class="option" onclick="checkAnswer(this, false, 'q5')">A) Use a very long and complicated password</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q5')">B) Never open any emails at all</button>
+            <button class="option" onclick="checkAnswer(this, true, 'q5')">C) Enable 2FA on your accounts and always verify who sent the message</button>
+            <button class="option" onclick="checkAnswer(this, false, 'q5')">D) Always use incognito mode when browsing</button>
+            <div class="feedback" id="feedback-q5"></div>
+            <button class="next-btn" id="next-q5" onclick="showScore()">See My Score →</button>
+        </div>
+
+        <!-- score screen -->
+        <div class="score-box" id="scoreBox">
+            <h3 id="scoreText"></h3>
+            <p id="scoreMsg"></p>
+            <button class="restart-btn" onclick="restartQuiz()">🔄 Try Again</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>CodeAlpha Cybersecurity Internship — Task 2: Phishing Awareness Training</p>
+    </div>
+
+    <script>
+        let score = 0;
+
+        const answers = {
+            'q1': {
+                correct: 'C) Check the sender — "paypa1" is misspelled. This is called typosquatting. Always check the full email address before clicking anything.',
+                wrong: 'The correct answer is C. "paypa1" uses number 1 instead of letter l — it\'s not the real PayPal. Never click links in suspicious emails.'
+            },
+            'q2': {
+                correct: 'C) This is a spear phishing gift card scam. Attackers pretend to be professors or bosses to steal money. No real professor will ever ask you to buy gift cards.',
+                wrong: 'The correct answer is B. This is a spear phishing scam where attackers impersonate professors. The "keep it secret" part is a major red flag.'
+            },
+            'q3': {
+                correct: 'C) That URL is a phishing site. The real domain is "verify-login.com" and myuniversity-edu is just a subdomain. Always look at the full domain carefully.',
+                wrong: 'The correct answer is C. "http://myuniversity-edu.verify-login.com" is the phishing URL. It also uses HTTP instead of HTTPS which is another red flag.'
+            },
+            'q4': {
+                correct: 'B) Correct! Many phishing sites use HTTPS too. The padlock only means the data is encrypted in transit — it does not tell you if the website owner is trustworthy.',
+                wrong: 'The correct answer is B. HTTPS just encrypts the connection. Phishing sites can also use HTTPS so the padlock alone does not mean a site is safe.'
+            },
+            'q5': {
+                correct: 'C) Correct! Enabling 2FA means attackers cannot get into your account even if they steal your password. Combined with checking senders, it is the best defense.',
+                wrong: 'The correct answer is C. Two-Factor Authentication (2FA) is the most effective protection. Even if someone steals your password, they still cannot log in without the second factor.'
+            }
+        };
+
+        function checkAnswer(btn, isCorrect, qId) {
+            const allOptions = document.querySelectorAll(`#${qId} .option`);
+            allOptions.forEach(opt => opt.disabled = true);
+
+            const feedbackEl = document.getElementById('feedback-' + qId);
+            const nextBtn = document.getElementById('next-' + qId);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                score++;
+                feedbackEl.style.backgroundColor = '#d4edda';
+                feedbackEl.style.color = '#155724';
+                feedbackEl.style.border = '1px solid #27ae60';
+                feedbackEl.textContent = '✅ ' + answers[qId].correct;
+            } else {
+                btn.classList.add('wrong');
+                feedbackEl.style.backgroundColor = '#f8d7da';
+                feedbackEl.style.color = '#721c24';
+                feedbackEl.style.border = '1px solid #e74c3c';
+                feedbackEl.textContent = '❌ ' + answers[qId].wrong;
+            }
+
+            feedbackEl.style.display = 'block';
+            feedbackEl.style.padding = '10px';
+            feedbackEl.style.borderRadius = '5px';
+            nextBtn.style.display = 'inline-block';
+        }
+
+        function nextQuestion(current, next) {
+            document.getElementById(current).classList.remove('active');
+            document.getElementById(next).classList.add('active');
+        }
+
+        function showScore() {
+            document.getElementById('q5').classList.remove('active');
+            const scoreBox = document.getElementById('scoreBox');
+            scoreBox.style.display = 'block';
+
+            const total = 5;
+            const scoreText = document.getElementById('scoreText');
+            const scoreMsg = document.getElementById('scoreMsg');
+
+            if (score === 5) {
+                scoreText.textContent = 'Score: ' + score + '/' + total + ' — Excellent! 🏆';
+                scoreMsg.textContent = 'Great job! You have a very good understanding of phishing attacks. You can spot most scams easily.';
+            } else if (score >= 3) {
+                scoreText.textContent = 'Score: ' + score + '/' + total + ' — Good! 👍';
+                scoreMsg.textContent = 'Not bad! You got most of them right. Go through the tips and examples sections again to improve further.';
+            } else {
+                scoreText.textContent = 'Score: ' + score + '/' + total + ' — Keep Learning! 📚';
+                scoreMsg.textContent = 'Phishing attacks are designed to trick people. Read through the content above again carefully and try the quiz once more.';
+            }
+        }
+
+        function restartQuiz() {
+            score = 0;
+            const questions = ['q1', 'q2', 'q3', 'q4', 'q5'];
+            questions.forEach(function(qId) {
+                const q = document.getElementById(qId);
+                q.classList.remove('active');
+                q.querySelectorAll('.option').forEach(function(opt) {
+                    opt.disabled = false;
+                    opt.classList.remove('correct', 'wrong');
+                });
+                document.getElementById('feedback-' + qId).style.display = 'none';
+                document.getElementById('next-' + qId).style.display = 'none';
+            });
+            document.getElementById('scoreBox').style.display = 'none';
+            document.getElementById('q1').classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
